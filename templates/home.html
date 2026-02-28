@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lets Stream</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            color: white;
+            font-family: Arial;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #e50914; /* Netflix red */
+            text-transform: uppercase;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            width: 320px;
+            height: 40px;
+            font-size: 16px;
+            padding-left: 10px;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+        }
+
+        select {
+            height: 40px;
+            font-size: 15px;
+            background: #222;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        button {
+            height: 40px;
+            padding: 0 15px;
+            background: #e50914;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b00610;
+        }
+
+        /* HERO */
+        .hero {
+            height: 85vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 60px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        /* SECTION */
+        .section {
+            padding: 40px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card img:hover {
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Lets Stream</div>
+
+    <form action="/search" class="search-box">
+        <input type="text" name="query" placeholder="Search">
+
+        <select name="category">
+            <option value="movie">Movie</option>
+            <option value="actor">Actor</option>
+            <option value="director">Director</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- HERO -->
+{% if hero and hero.backdrop_path %}
+<div class="hero"
+     style="background-image: url('https://image.tmdb.org/t/p/original{{ hero.backdrop_path }}');">
+    <div class="hero-content">
+        <h1>{{ hero.title }}</h1>
+        <p>{{ hero.overview }}</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- TRENDING -->
+<div class="section">
+    <h2>Trending</h2>
+    <div class="row">
+        {% for movie in trending %}
+        {% if movie.poster_path %}
+        <div class="card">
+            <a href="/movie/{{ movie.id }}">
+                <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}">
+            </a>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<!-- TOP RATED -->
+{% if top_rated %}
+<div class="section">
+    <h2>Top Rated</h2>
+    <div class="row">
+        {% for movie in top_rated %}
+        {% if movie.poster_path %}
+        <div class="card">
+            <a href="/movie/{{ movie.id }}">
+                <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}">
+            </a>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+</body>
+</html>
